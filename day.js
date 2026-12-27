@@ -4,7 +4,7 @@
   const root = document.documentElement, body = document.body;
   const day = document.getElementById('day'), stage = day.querySelector('.stage');
   const canvas = document.getElementById('sky'), g = canvas.getContext('2d');
-  const acts = [...document.querySelectorAll('.act')], bar = document.querySelector('.top');
+  const acts = [...document.querySelectorAll('.act')], bar = document.querySelector('.top'), hint = document.querySelector('.hint');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const step = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -84,6 +84,7 @@
       a.style.opacity = o; a.classList.toggle('on', on); a.inert = !on;
       a.style.transform = 'translateY(' + ((1 - o) * (p > [.06, .47, 2][i] ? -24 : 24)).toFixed(1) + 'px)';
     });
+    hint.style.opacity = seen[0]; hint.style.visibility = seen[0] > .02 ? 'visible' : 'hidden';
     body.classList.toggle('night', p > .66);
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -110,6 +111,8 @@
   calm.addEventListener('change', setUp);
   stage.addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; ask(); });
   stage.addEventListener('pointerleave', () => { pointer = null; ask(); });
+  // the hint also works as a button: it moves the day on to The Professional
+  hint.addEventListener('click', () => scrollTo({ top: day.offsetTop + (day.offsetHeight - stage.offsetHeight) * .47, behavior: 'smooth' }));
   setUp();
   if (document.fonts) document.fonts.ready.then(setUp);
 })();
