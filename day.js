@@ -84,7 +84,10 @@
       a.style.opacity = o; a.classList.toggle('on', on); a.inert = !on;
       a.style.transform = 'translateY(' + ((1 - o) * (p > [.06, .47, 2][i] ? -24 : 24)).toFixed(1) + 'px)';
     });
-    hint.style.opacity = seen[0]; hint.style.visibility = seen[0] > .02 ? 'visible' : 'hidden';
+    // the hint shows on the first two scenes and leads on to the next one
+    const cue = Math.max(seen[0], seen[1]);
+    hint.style.opacity = cue; hint.style.visibility = cue > .02 ? 'visible' : 'hidden';
+    hint.firstChild.data = p < .27 ? 'Scroll to explore' : 'Scroll to see more';
     body.classList.toggle('night', p > .66);
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -111,8 +114,11 @@
   calm.addEventListener('change', setUp);
   stage.addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; ask(); });
   stage.addEventListener('pointerleave', () => { pointer = null; ask(); });
-  // the hint also works as a button: it moves the day on to The Professional
-  hint.addEventListener('click', () => scrollTo({ top: day.offsetTop + (day.offsetHeight - stage.offsetHeight) * .47, behavior: 'smooth' }));
+  // the hint also works as a button: it moves the day on to the next scene
+  hint.addEventListener('click', () => {
+    const run = day.offsetHeight - stage.offsetHeight, p = (scrollY - day.offsetTop) / run;
+    scrollTo({ top: day.offsetTop + run * (p < .27 ? .47 : 1), behavior: 'smooth' });
+  });
   setUp();
   if (document.fonts) document.fonts.ready.then(setUp);
 })();

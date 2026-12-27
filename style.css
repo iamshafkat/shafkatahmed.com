@@ -97,7 +97,7 @@ main.bleed{padding:0}
 .feature:focus-visible{outline-offset:-6px}
 .cover{position:relative;display:block;overflow:hidden;height:clamp(20rem,68vh,42rem);text-decoration:none;color:#fff}
 .cover img,.hero img{display:block;width:100%;height:100%;object-fit:cover}
-.c-skies img{object-position:50% 62%}.c-stage img{object-position:50% 25%}
+.c-sajek img{object-position:50% 62%}.c-rajshahi img{object-position:50% 6%}.c-sylhet img{object-position:50% 72%}.c-stage img{object-position:50% 25%}
 .cover img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .cover:hover img,.feature:hover .cover img,.feature:focus-visible .cover img{transform:scale(1.035)}
 .cover::after,.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#04060ce0);pointer-events:none}
@@ -249,3 +249,13 @@ dialog img{touch-action:pan-y}
 .nextp .tell em,.next span em{display:inline-block;width:fit-content;margin-top:1rem;padding:.75rem 1.3rem;background:var(--cover);color:#14213d;font:650 1.0625rem/1.4 Archivo,Arial,sans-serif;letter-spacing:0;text-decoration:none}
 .pro .nextp:hover em,.next:hover span em{background:#ffd066;text-decoration:none}
 @media(max-width:760px){.pro main .feature.nextp .panel{order:2}}
+/* the enlarged photograph: zoom and move */
+.pane{display:grid;place-items:center;width:94vw;height:82vh;height:82svh;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.pane img{max-width:94vw;max-height:82vh;max-height:82svh;cursor:zoom-in;will-change:transform}
+.pane.in img{cursor:grab}.pane.in:active img{cursor:grabbing}
+.zoom{display:inline-flex;align-items:center;gap:.4rem}
+.zoom button{width:44px;min-height:44px;padding:0;font-size:1.4rem;line-height:1}
+.zoom output{min-width:3.4em;text-align:center;color:#b9c0d0;font-variant-numeric:tabular-nums}
+.zoom button:disabled{opacity:.4;cursor:default}
+.next.c-sylhet img{object-position:50% 52%}
+@media(max-width:760px){.pane{height:72vh;height:72svh}.pane img{max-height:72vh;max-height:72svh}.bar2 p{flex-basis:100%}}
