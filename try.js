@@ -2,7 +2,7 @@
 const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
-// Workforce Finder: scores each free person and says why
+// Workforce Allocation Engine: scores each free person and says why
 if (document.getElementById('finder')) {
   const CLIENTS = {
     'Client A': { skill: 'General medicine', hours: '9:00 to 17:00', zone: 'East' },
