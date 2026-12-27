@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Builder | Shafkat Ahmed</title>
+<meta name="description" content="Small tools Shafkat Ahmed has built, with help from AI, to take the slow part out of the work.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="pro make">
+<nav class="top" aria-label="Main"><a href="/">Shafkat Ahmed</a><a href="/">Home</a><a href="/professional/">The Professional</a><a href="/builder/" aria-current="page">The Builder</a></nav>
+<a class="back" href="/" aria-label="Back to the home page" title="Back to the home page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<main class="bleed">
+<header class="open"><h1>I build small tools that take the slow part out of the work.</h1>
+<p>I bring the problem and the rules. AI helps me turn them into something people can use.</p></header>
+<div class="rest">
+<section><h2>Workforce Allocation Engine</h2><div>
+<p>One shared sheet that answers one question: who can take this on? It has three parts: the lookup, the coverage finder and the dashboard.</p>
+<p class="tools">Built with Google Sheets, Apps Script and Gemini</p>
+<a class="contact" href="/professional/workforce-allocation-engine">See what it changed</a></div></section>
+<section><h2>The lookup</h2><div><p>Schedules, leave, skills and past assignments sat in different systems. Finding one person took about three minutes, and it had to be done about 50 times a day. Now I put in one staff ID, or a whole list, and every row fills itself in.</p></div></section>
+<section class="wide" id="lookup"><h2>Try the lookup</h2><div class="mock"><div class="bar1"><b>Lookup Tool</b><span>Put in staff IDs and pick a day.</span></div>
+<div class="ask two"><label><small>Staff IDs</small><input id="lids" inputmode="numeric" autocomplete="off"></label><label><small>Roster date</small><select id="lday"></select></label></div>
+<div class="try" id="lpick"></div><p class="say" id="lsay" aria-live="polite"></p>
+<div class="grid"><table id="ltab"></table></div></div><p class="tools fine">Rebuilt for this page. Every name, ID, client and number here is made up.</p></section>
+<section><h2>The coverage finder</h2><div><p>Knowing who is free is only half of it. Pick a client and a date, and the finder ranks the best free people and says why. It has to read the records the way an experienced planner would, so I set the rules.</p>
+<ul><li>A late arrival is not a day off.</li><li>A declined or withdrawn leave request does not count as leave.</li><li>If the client's usual specialist is free, they come first.</li><li>People who are almost always free on that day move up the list.</li></ul></div></section>
+<section class="wide" id="finder2"><h2>Try the coverage finder</h2><div class="mock"><div class="bar1"><b>Coverage Finder</b><span>Pick a client and a day. Get the best free specialists, ranked by history and experience.</span></div>
+<div class="ask"><label><small>Client</small><select id="cclient"></select></label><label><small>Date</small><select id="cday"></select></label><button class="find" id="cgo" type="button">Find coverage</button></div>
+<div id="cout" aria-live="polite"><div class="facts six" id="cfacts"></div><p class="say" id="csay"></p><div class="grid"><table id="ctab"></table></div></div>
+<details class="how"><summary>How the score works</summary><dl><div><dt>Usual specialist, free that day</dt><dd>+100, and 20 more for live work</dd></div><div><dt>Covered this client before</dt><dd>+50, then +10 each extra time, up to 80</dd></div><div><dt>Covered another client on the same account</dt><dd>+25, then +5 each extra time, up to 40</dd></div><div><dt>Knows the account</dt><dd>+15</dd></div><div><dt>Has the skill</dt><dd>+20</dd></div><div><dt>Same time zone</dt><dd>+10</dd></div><div><dt>Almost always free on that weekday</dt><dd>+20</dd></div><div><dt>If two people tie</dt><dd>Fewer assignments in the last 30 days goes first</dd></div></dl></details></div><p class="tools fine">Rebuilt for this page. Every name, ID, client and number here is made up.</p></section>
+<section><h2>The dashboard</h2><div><p>The lookup is about one person. The dashboard is about the whole team: how many people are free each day, which skills they bring, and who is almost always free on a given weekday. It covers a rolling month and refreshes itself every day.</p></div></section>
+<section class="wide" id="dashboard"><h2>Look at the dashboard</h2><div class="mock"><div class="bar1"><b>Availability and Leave Overview</b><span>Last 20 working days. Pick a weekday to see it on its own.</span></div>
+<div class="kpis four" id="dkpi"></div><div class="try days" id="ddays"></div><p class="say" id="dsay" aria-live="polite"></p>
+<div class="dash"><div><b>Average free a day</b><div class="need" id="dweek"></div></div><div><b>Free by skill, that weekday</b><div class="need" id="dskill"></div></div><div><b>Free people, day by day</b><div id="dline"></div></div><div><b id="dname"></b><ul class="often" id="dlist"></ul></div></div></div><p class="tools fine">Rebuilt for this page. Every name, ID, client and number here is made up.</p></section>
+<section><h2>What AI did</h2><div><p>Gemini helped me build it. What counts as free, and who makes a good match, came from doing the job.</p></div></section>
+<section id="website"><h2>This website</h2><div><p>My second build is the one you are looking at. Claude wrote the code. I chose the sections, their order and the photographs, decided what stays off the page, and sent back whatever did not feel right.</p><p class="tools">Built with Claude, hosted on GitHub Pages</p></div></section>
+<section><h2>More to come</h2><p>I will add others as I build them.</p></section>
+</div>
+</main>
+<footer><a href="https://www.linkedin.com/in/shafkat/" target="_blank" rel="noopener">Contact me on LinkedIn</a> <a class="quiet" href="/photographer/">The Photographer</a></footer>
+<script src="/rules.js"></script>
+</body>
+</html>
