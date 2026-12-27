@@ -14,26 +14,26 @@
   const P = (id, name, zone, skills, accounts, place, free, often, past, ago, month, leave = {}, status = 'Active') => ({ id, name, zone, skills, accounts, place, free, often, past, ago, month, leave, status });
   const N = 'Account North', S = 'Account South', GM = 'General medicine', CA = 'Cardiology', OR = 'Orthopaedics', ON = 'Oncology', PA = 'Paediatrics';
   const PEOPLE = [
-    P('410275', 'Ava Stone', 'Pacific', [GM, PA], [N], 'Office, floor 3', [1, 3], [1, 2, 1, 2, 0], [0, 2, 0, 0], [0, 5, 0, 0], 3, { 1: ['Late arrival', 'Approved'] }),
-    P('418803', 'Leo Marsh', 'Pacific', [GM, CA], [N], 'Remote', [0, 1, 4], [4, 3, 1, 0, 3], [4, 1, 0, 0], [2, 6, 0, 0], 8, { 1: ['Day off', 'Declined'] }),
-    P('423641', 'Iris Penn', 'Central', [GM], [S], 'Office, floor 2', [0, 2, 4], [3, 1, 4, 1, 2], [0, 0, 1, 0], [0, 0, 7, 0], 1),
-    P('437190', 'Theo Vale', 'Central', [OR], [S], 'Remote', [0, 2, 4], [2, 0, 3, 1, 4], [0, 0, 0, 2], [0, 0, 0, 3], 5, { 2: ['Day off', 'Approved'] }),
-    P('442058', 'Mina Brook', 'Central', [ON, GM], [S], 'Office, floor 2', [1, 3, 4], [0, 3, 1, 4, 2], [1, 0, 3, 0], [8, 0, 1, 0], 4),
-    P('455612', 'Omar Finch', 'Pacific', [CA], [N], 'Office, floor 3', [1, 2], [0, 4, 3, 1, 1], [3, 0, 0, 0], [1, 0, 0, 0], 6),
-    P('461937', 'Nell Hart', 'Eastern', [CA, OR], [N, S], 'Remote', [0, 2, 3], [4, 1, 2, 4, 0], [0, 2, 2, 0], [0, 4, 2, 0], 9, { 3: ['Day off', 'Pending'] }),
-    P('470384', 'Cora Lind', 'Pacific', [GM, OR], [N], 'Remote', [1, 3, 4], [1, 4, 0, 3, 4], [2, 0, 1, 0], [3, 0, 9, 0], 2),
-    P('482266', 'Ray Holt', 'Central', [ON], [S], 'Office, floor 2', [0, 1, 4], [3, 4, 2, 0, 3], [0, 0, 1, 4], [0, 0, 5, 1], 7),
-    P('493751', 'Wren Cole', 'Pacific', [GM, CA, ON], [N, S], 'Remote', [2, 3, 4], [0, 1, 4, 4, 3], [1, 3, 0, 1], [4, 2, 0, 6], 3),
-    P('505128', 'Eli Moss', 'Eastern', [OR, PA], [S], 'Office, floor 3', [0, 1, 3], [4, 4, 1, 2, 0], [0, 0, 2, 0], [0, 0, 3, 0], 0),
-    P('516490', 'Tess Rowe', 'Central', [ON, CA], [N], 'Remote', [0, 2, 3], [3, 0, 4, 3, 1], [0, 1, 0, 2], [0, 7, 0, 2], 5, { 0: ['Day off', 'Withdrawn'] }),
-    P('528817', 'Finn Dale', 'Pacific', [GM], [N], 'Office, floor 3', [0, 1, 2, 3, 4], [4, 4, 4, 4, 4], [2, 0, 0, 0], [10, 0, 0, 0], 0, {}, 'Inactive')
+    P('20636089', 'Ava Stone', 'Pacific', [GM, PA], [N], 'Office, floor 3', [1, 3], [1, 2, 1, 2, 0], [0, 2, 0, 0], [0, 5, 0, 0], 3, { 1: ['Late arrival', 'Approved'] }),
+    P('35753889', 'Leo Marsh', 'Pacific', [GM, CA], [N], 'Remote', [0, 1, 4], [4, 3, 1, 0, 3], [4, 1, 0, 0], [2, 6, 0, 0], 8, { 1: ['Day off', 'Declined'] }),
+    P('39835306', 'Iris Penn', 'Central', [GM], [S], 'Office, floor 2', [0, 2, 4], [3, 1, 4, 1, 2], [0, 0, 1, 0], [0, 0, 7, 0], 1),
+    P('46231950', 'Theo Vale', 'Central', [OR], [S], 'Remote', [0, 2, 4], [2, 0, 3, 1, 4], [0, 0, 0, 2], [0, 0, 0, 3], 5, { 2: ['Day off', 'Approved'] }),
+    P('46793537', 'Mina Brook', 'Central', [ON, GM], [S], 'Office, floor 2', [1, 3, 4], [0, 3, 1, 4, 2], [1, 0, 3, 0], [8, 0, 1, 0], 4),
+    P('52228845', 'Omar Finch', 'Pacific', [CA], [N], 'Office, floor 3', [1, 2], [0, 4, 3, 1, 1], [3, 0, 0, 0], [1, 0, 0, 0], 6),
+    P('52588950', 'Nell Hart', 'Eastern', [CA, OR], [N, S], 'Remote', [0, 2, 3], [4, 1, 2, 4, 0], [0, 2, 2, 0], [0, 4, 2, 0], 9, { 3: ['Day off', 'Pending'] }),
+    P('54231097', 'Cora Lind', 'Pacific', [GM, OR], [N], 'Remote', [1, 3, 4], [1, 4, 0, 3, 4], [2, 0, 1, 0], [3, 0, 9, 0], 2),
+    P('57883430', 'Ray Holt', 'Central', [ON], [S], 'Office, floor 2', [0, 1, 4], [3, 4, 2, 0, 3], [0, 0, 1, 4], [0, 0, 5, 1], 7),
+    P('59545654', 'Wren Cole', 'Pacific', [GM, CA, ON], [N, S], 'Remote', [2, 3, 4], [0, 1, 4, 4, 3], [1, 3, 0, 1], [4, 2, 0, 6], 3),
+    P('64052839', 'Eli Moss', 'Eastern', [OR, PA], [S], 'Office, floor 3', [0, 1, 3], [4, 4, 1, 2, 0], [0, 0, 2, 0], [0, 0, 3, 0], 0),
+    P('84229874', 'Tess Rowe', 'Central', [ON, CA], [N], 'Remote', [0, 2, 3], [3, 0, 4, 3, 1], [0, 1, 0, 2], [0, 7, 0, 2], 5, { 0: ['Day off', 'Withdrawn'] }),
+    P('87502506', 'Finn Dale', 'Pacific', [GM], [N], 'Office, floor 3', [0, 1, 2, 3, 4], [4, 4, 4, 4, 4], [2, 0, 0, 0], [10, 0, 0, 0], 0, {}, 'Inactive')
   ];
   // Late arrivals, declined and withdrawn requests are not leave
   const away = (p, d) => { const l = p.leave[d]; return !!l && l[0] !== 'Late arrival' && !['Declined', 'Withdrawn'].includes(l[1]); };
   const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times';
   const cell = (label, value, cls) => { const c = make('td', { className: cls || '' }, ...(value instanceof Node ? [value] : [String(value)])); c.dataset.label = label; return c; };
   const head = (t, names) => t.replaceChildren(make('thead', {}, make('tr', {}, ...names.map(n => make('th', { scope: 'col', textContent: n })))), make('tbody', {}));
-  const pickDays = (box, fn) => box.replaceChildren(...DAYS.map((d, i) => make('button', { type: 'button', textContent: d, onclick: () => fn(i) })));
+  const pickDays = (box, fn) => box.replaceChildren(...DAYS.map((d, i) => make('button', { type: 'button', ariaLabel: d, onclick: () => fn(i) }, d.slice(0, 3), make('span', { textContent: d.slice(3) }))));
   const press = (box, i) => [...box.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   const fillDays = s => s.replaceChildren(...DAYS.map(d => make('option', { textContent: d })));
 
@@ -61,7 +61,7 @@
       ids.value = (now.includes(p.id) ? now.filter(x => x !== p.id) : [...now, p.id]).join(', '); look();
     } }); b.dataset.id = p.id; return b;
   }), make('button', { type: 'button', textContent: 'Clear', onclick: () => { ids.value = ''; look(); } }));
-  ids.oninput = lday.onchange = look; ids.value = '410275, 437190, 461937'; lday.selectedIndex = 2; look();
+  ids.oninput = lday.onchange = look; ids.value = '20636089, 46231950, 52588950'; lday.selectedIndex = 2; look();
 
   // Coverage finder: pick a client and a day, get the best free people with a score and the reasons
   const cl = $('cclient'), cd = $('cday'), ctab = $('ctab');
@@ -101,8 +101,10 @@
   const total = d => FREE.filter((_, i) => i % 5 === d).reduce((a, b) => a + b), avg = d => total(d) / 4, one = n => n.toFixed(1);
   const best = DAYS.map((_, d) => avg(d)).reduce((m, v, i, a) => v > a[m] ? i : m, 0);
   $('dkpi').replaceChildren(...[['Days tracked', FREE.length], ['Average free a day', one(FREE.reduce((a, b) => a + b) / FREE.length)], ['Best day', DAYS[best]], ['Leave records', 58]].map(([k, v]) => make('div', {}, make('small', { textContent: k }), make('p', { textContent: v }))));
-  $('dline').innerHTML = '<svg viewBox="0 0 640 170" role="img" aria-label="People free on each of the last 20 working days, between 26 and 47">' + [0, 25, 50].map(v => '<path d="M34 ' + (150 - v * 2.7) + 'H634" stroke="#d5dde6"/><text x="26" y="' + (155 - v * 2.7) + '" text-anchor="end" font-size="14" fill="#4a5876">' + v + '</text>').join('') +
-    '<path d="M' + FREE.map((v, i) => (40 + i * 31) + ' ' + (150 - v * 2.7)).join('L') + '" fill="none" stroke="#1f3a60" stroke-width="3"/><g id="dots">' + FREE.map((v, i) => '<circle cx="' + (40 + i * 31) + '" cy="' + (150 - v * 2.7) + '" r="5" fill="#1f3a60"/>').join('') + '</g></svg>';
+  // a narrower drawing on phones, so the line and its numbers stay readable
+  const W = innerWidth < 761 ? 340 : 640, gap = (W - 51) / 19, X = i => (40 + i * gap).toFixed(1), Y = v => (150 - v * 2.7).toFixed(1);
+  $('dline').innerHTML = '<svg viewBox="0 0 ' + W + ' 160" role="img" aria-label="People free on each of the last 20 working days, between 26 and 47">' + [0, 25, 50].map(v => '<path d="M34 ' + Y(v) + 'H' + (W - 4) + '" stroke="#d5dde6"/><text x="26" y="' + (+Y(v) + 5) + '" text-anchor="end" font-size="14" fill="#4a5876">' + v + '</text>').join('') +
+    '<path d="M' + FREE.map((v, i) => X(i) + ' ' + Y(v)).join('L') + '" fill="none" stroke="#1f3a60" stroke-width="3"/><g id="dots">' + FREE.map((v, i) => '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="5" fill="#1f3a60"/>').join('') + '</g></svg>';
   const row = (name, v, max, on) => { const i = make('i', { className: on ? 'on' : '' }); i.style.width = v / max * 100 + '%'; return make('div', {}, make('b', { textContent: name }), make('span', { className: 'track' }, i), make('span', { textContent: one(v) })); };
   const open = d => {
     press($('ddays'), d);
