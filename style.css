@@ -243,3 +243,9 @@ dialog img{touch-action:pan-y}
 
 @media(max-width:480px){.a1 .pair{align-items:center;gap:0 1.1rem}.a1 .contact{padding:.7rem 1.1rem;margin-top:.1rem}.a1 .line{box-shadow:none;padding:.7rem 0;text-decoration:underline;font-weight:500}.a1 .line:hover{background:none}.live .hint{bottom:.4rem}}
 .tools.fine{font-size:.8125rem;line-height:1.5;font-weight:400;color:#5a6780;margin-top:.6rem}
+/* the block that leads to the next page looks like a way out, not part of the page */
+.nextp{background:#14213d;color:#fff;margin-top:1rem}
+.pro .nextp .tell>span{color:#d3dbea}
+.nextp .tell em,.next span em{display:inline-block;width:fit-content;margin-top:1rem;padding:.75rem 1.3rem;background:var(--cover);color:#14213d;font:650 1.0625rem/1.4 Archivo,Arial,sans-serif;letter-spacing:0;text-decoration:none}
+.pro .nextp:hover em,.next:hover span em{background:#ffd066;text-decoration:none}
+@media(max-width:760px){.pro main .feature.nextp .panel{order:2}}
