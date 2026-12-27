@@ -242,3 +242,4 @@ dialog img{touch-action:pan-y}
 @media(max-width:760px){.case,.nums{grid-template-columns:1fr}.panel{height:44vh}.pro .feature:nth-child(even) .panel{order:0}}
 
 @media(max-width:480px){.a1 .pair{align-items:center;gap:0 1.1rem}.a1 .contact{padding:.7rem 1.1rem;margin-top:.1rem}.a1 .line{box-shadow:none;padding:.7rem 0;text-decoration:underline;font-weight:500}.a1 .line:hover{background:none}.live .hint{bottom:.4rem}}
+.tools.fine{font-size:.8125rem;line-height:1.5;font-weight:400;color:#5a6780;margin-top:.6rem}
