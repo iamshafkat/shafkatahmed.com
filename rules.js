@@ -103,8 +103,8 @@
   $('dkpi').replaceChildren(...[['Days tracked', FREE.length], ['Average free a day', one(FREE.reduce((a, b) => a + b) / FREE.length)], ['Best day', DAYS[best]], ['Leave records', 58]].map(([k, v]) => make('div', {}, make('small', { textContent: k }), make('p', { textContent: v }))));
   // a narrower drawing on phones, so the line and its numbers stay readable
   const W = innerWidth < 761 ? 340 : 640, gap = (W - 51) / 19, X = i => (40 + i * gap).toFixed(1), Y = v => (150 - v * 2.7).toFixed(1);
-  $('dline').innerHTML = '<svg viewBox="0 0 ' + W + ' 160" role="img" aria-label="People free on each of the last 20 working days, between 26 and 47">' + [0, 25, 50].map(v => '<path d="M34 ' + Y(v) + 'H' + (W - 4) + '" stroke="#d5dde6"/><text x="26" y="' + (+Y(v) + 5) + '" text-anchor="end" font-size="14" fill="#4a5876">' + v + '</text>').join('') +
-    '<path d="M' + FREE.map((v, i) => X(i) + ' ' + Y(v)).join('L') + '" fill="none" stroke="#1f3a60" stroke-width="3"/><g id="dots">' + FREE.map((v, i) => '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="5" fill="#1f3a60"/>').join('') + '</g></svg>';
+  $('dline').innerHTML = '<svg viewBox="0 -24 ' + W + ' 208" role="img" aria-label="People free on each of the last 20 working days, between 26 and 47">' + [0, 25, 50].map(v => '<path d="M34 ' + Y(v) + 'H' + (W - 4) + '" stroke="#d5dde6"/><text x="26" y="' + (+Y(v) + 5) + '" text-anchor="end" font-size="14" fill="#4a5876">' + v + '</text>').join('') +
+    '<path d="M' + FREE.map((v, i) => X(i) + ' ' + Y(v)).join('L') + '" fill="none" stroke="#1f3a60" stroke-width="3"/><g id="dots">' + FREE.map((v, i) => '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="5" fill="#1f3a60"/>').join('') + '</g><text x="0" y="-6" font-size="14" font-weight="650" fill="#33415f">People free</text><text x="' + W / 2 + '" y="178" text-anchor="middle" font-size="14" font-weight="650" fill="#33415f">Last 20 working days</text></svg>';
   const row = (name, v, max, on) => { const i = make('i', { className: on ? 'on' : '' }); i.style.width = v / max * 100 + '%'; return make('div', {}, make('b', { textContent: name }), make('span', { className: 'track' }, i), make('span', { textContent: one(v) })); };
   const open = d => {
     press($('ddays'), d);
@@ -117,3 +117,11 @@
   };
   pickDays($('ddays'), open); open(1);
 })();
+
+// someone who came from The Professional gets a way back there, and on to the next project
+if (location.hash === '#from-professional' && document.getElementById('leave')) {
+  const back = document.querySelector('.back'), where = 'Back to the Workforce Allocation Engine project';
+  back.href = '/professional/workforce-allocation-engine'; back.title = where; back.setAttribute('aria-label', where);
+  document.getElementById('leave').hidden = false;
+  document.querySelector('.nextp.site').hidden = true;
+}

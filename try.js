@@ -45,43 +45,24 @@ if (document.getElementById('finder')) {
   find();
 }
 
-// Flex Capacity: fill the gaps in a week with people who have bandwidth
+// Flex Capacity: pick a day, see who is free, on leave, or assigned
 if (document.getElementById('flex')) {
-  const TEAM = { Ava: [0, 3], Nell: [1], Mina: [0, 2, 4], Theo: [4], Cora: [3], Omar: [0, 1] };
-  const GAPS = [2, 2, 1, 1, 1], BUSY = [1, 1, 2, 2, 2], filled = GAPS.map(n => Array(n).fill(null));
-  const short = DAYS.map(d => d.slice(0, 3)), people = document.getElementById('people'), week = document.getElementById('week'), say = document.getElementById('say');
-  let who = null;
-  const left = () => filled.flat().filter(x => !x).length;
-  const paint = (note, focus) => {
-    people.replaceChildren(...Object.entries(TEAM).map(([name, days]) => {
-      const b = el('button', { type: 'button', textContent: name + ': ' + days.map(d => short[d]).join(', ') });
-      b.setAttribute('aria-pressed', who === name);
-      b.onclick = () => { who = who === name ? null : name; paint(who ? name + ' has bandwidth on ' + days.map(d => DAYS[d]).join(' and ') + '.' : ''); [...people.children].find(x => x.textContent.startsWith(name)).focus(); };
-      return b;
-    }), el('button', { type: 'button', textContent: left() ? 'Fill it for me' : 'Start again', onclick: () => {
-      if (!left()) { filled.forEach(f => f.fill(null)); who = null; return paint(); }
-      [['Ava', 'Omar'], ['Nell', 'Omar'], ['Mina'], ['Cora'], ['Theo']].forEach((names, d) => names.forEach((n, i) => filled[d][i] = n)); who = null; paint();
-    } }));
-    week.replaceChildren(...DAYS.map((name, d) => el('div', {}, el('b', { textContent: short[d] }),
-      ...Array.from({ length: BUSY[d] }, () => el('div', { className: 'busy', textContent: 'Covered' })),
-      ...filled[d].map((f, i) => {
-        const can = !f && who && TEAM[who].includes(d) && !filled[d].includes(who);
-        const b = el('button', { type: 'button', className: 'slot' + (f ? ' full' : can ? ' can' : ''), textContent: f || 'Gap' });
-        b.setAttribute('aria-label', name + (f ? ', covered by ' + f + '. Tap to clear.' : ', gap'));
-        b.dataset.at = d + '-' + i;
-        b.onclick = () => {
-          if (f) { filled[d][i] = null; return paint(f + ' is free again on ' + name + '.', d + '-' + i); }
-          if (!who) return paint('Pick a person first.', d + '-' + i);
-          if (filled[d].includes(who)) return paint(who + ' is already covering ' + name + '.', d + '-' + i);
-          if (!can) return paint(who + ' has no bandwidth on ' + name + '.', d + '-' + i);
-          filled[d][i] = who; paint('', d + '-' + i);
-        };
-        return b;
-      }))));
-    say.textContent = note || (left() ? left() + (left() === 1 ? ' gap' : ' gaps') + ' left to cover.' : 'The whole week is covered, with the people already on the team.');
-    if (focus) week.querySelector('[data-at="' + focus + '"]').focus();
+  // one letter per weekday: F free, A assigned, L on leave
+  const TEAM = [['Ava Stone', 'General medicine', 'FAAFA'], ['Leo Marsh', 'Cardiology', 'AFALF'], ['Iris Penn', 'General medicine', 'FAFAA'], ['Theo Vale', 'Orthopaedics', 'AALAF'], ['Mina Brook', 'Oncology', 'FFAFA'], ['Omar Finch', 'Cardiology', 'LAFFA'], ['Nell Hart', 'Orthopaedics', 'AFFAL'], ['Cora Lind', 'General medicine', 'AAFFF']];
+  const KIND = { F: ['Free', 'y'], L: ['On leave', 'l'], A: ['Assigned', 'n'] }, ORDER = 'FLA';
+  const days = document.getElementById('fdays'), say = document.getElementById('fsay'), body = document.getElementById('ftab').tBodies[0];
+  const open = d => {
+    [...days.children].forEach((b, i) => b.setAttribute('aria-pressed', i === d));
+    const n = k => TEAM.filter(t => t[2][d] === k).length;
+    say.textContent = DAYS[d] + ': ' + n('F') + ' free, ' + n('L') + ' on leave, and ' + n('A') + ' assigned.';
+    body.replaceChildren(...[...TEAM].sort((a, b) => ORDER.indexOf(a[2][d]) - ORDER.indexOf(b[2][d])).map(([name, skill, week]) => {
+      const [label, tone] = KIND[week[d]], s = el('td', {}, el('span', { className: 'tag ' + tone, textContent: label })), k = el('td', { textContent: skill });
+      k.dataset.l = 'Skill'; s.dataset.l = 'Status';
+      return el('tr', {}, el('th', { scope: 'row', textContent: name }), k, s);
+    }));
   };
-  paint();
+  days.replaceChildren(...DAYS.map((name, d) => el('button', { type: 'button', ariaLabel: name, onclick: () => open(d) }, name.slice(0, 3))));
+  open(0);
 }
 
 // Quality checks: step through three versions of a note
@@ -92,7 +73,29 @@ if (document.getElementById('diff')) {
     [['', 'Patient reports pain in the right knee for two weeks. Pain is worse on stairs. Advised rest and a follow-up visit'], ['ins', ' in 14 days'], ['', '.']]
   ];
   const doc = document.getElementById('doc'), marks = document.getElementById('marks'), tabs = [...document.querySelectorAll('#diff [data-v]')];
+  // where each change was made and why, version by version
+  const REASONS = [
+    [],
+    [['Symptoms', '"left" became "right"', 'The recording says the right knee.'], ['Symptoms', 'Added "for two weeks"', 'The patient said how long, and the draft missed it.'], ['Plan', '"follow up as needed" became "a follow-up visit"', 'The doctor asked for a visit.']],
+    [['Plan', 'Added "in 14 days"', 'The doctor set a date before signing.']]
+  ];
+  const FROM = ['', 'the AI draft', 'the edited version'], pct = document.getElementById('pct'), why = document.getElementById('why');
+  const words = t => t.split(/\s+/).filter(w => /\w/.test(w)).length;
+  const share = v => {
+    let kept = 0, changed = 0;
+    VERSIONS[v].forEach(([tag, text]) => { if (tag) changed += words(text); else kept += words(text); });
+    return Math.round(100 * changed / (2 * kept + changed));
+  };
   const open = v => {
+    if (pct && why) {
+      pct.textContent = v ? share(v) + '% changed from ' + FROM[v] : 'This is the first version, so there is nothing to compare yet.';
+      why.hidden = !v;
+      why.tBodies[0].replaceChildren(...REASONS[v].map(([where, what, reason]) => {
+        const cells = [el('th', { scope: 'row', textContent: where }), el('td', { textContent: what }), el('td', { textContent: reason })];
+        ['Where', 'Change', 'Why'].forEach((l, i) => { cells[i].dataset.l = l; });
+        return el('tr', {}, ...cells);
+      }));
+    }
     tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === v));
     doc.replaceChildren(...VERSIONS[v].map(([tag, text]) => tag ? el(tag, { textContent: text }) : text));
   };
